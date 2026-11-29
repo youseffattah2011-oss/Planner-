@@ -119,6 +119,32 @@ body{background:var(--bg)}
 #app.enter>*{animation:rise .5s cubic-bezier(.22,1,.36,1) backwards}
 #app.enter>:nth-child(n+8){animation:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.strip{display:flex;align-items:center;gap:4px;margin:8px 0}
+.ds{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 0;border-radius:18px;border:0;background:none;line-height:1.5;min-width:0}
+.ds b{font-size:17px}.ds small{font-size:11px;color:var(--mut)}.ds i{width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.ds.t b{color:var(--ac)}.ds.a{background:var(--g);color:var(--bg)}.ds.a b,.ds.a small{color:var(--bg)}.ds.a i{background:var(--bg)}
+.ic{border:0;background:none;padding:4px 8px;font-size:18px;line-height:1}.ic2{width:44px;height:44px;padding:0;font-size:20px}
+.cd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px}
+.pr{width:6px;height:22px;border-radius:6px;flex:none}.p0{background:var(--s)}.p1{background:var(--ac)}.p2{background:#c0504d}
+.tr{display:flex;gap:10px;padding:6px 0;cursor:pointer}.tr>span{width:78px;font-size:12px;color:var(--mut);padding-top:8px;flex:none}
+.tb{flex:1;border-inline-start:4px solid;background:var(--bg);border-radius:12px;padding:8px 12px}
+.nl{display:flex;align-items:center;gap:8px;color:#c0504d;font-size:12px}.nl::after{content:"";flex:1;height:2px;background:#c0504d;border-radius:2px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}.cg small{color:var(--mut)}
+.cell{aspect-ratio:1;padding:2px 0;border:0;background:none;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cell em{display:flex;gap:2px;height:5px}.cell i{width:5px;height:5px;border-radius:50%}.cell.t b{color:var(--ac)}.cell.a{background:var(--g)}.cell.a b{color:var(--bg)}
+.ng{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nt{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 8px 20px -16px #1f4a3680}
+.nt p{margin:4px 0 8px;color:var(--mut);font-size:14px;word-break:break-word}
+.hb7{display:flex;gap:6px;margin:10px 0}.hb7>button{flex:1;padding:8px 0;border-radius:12px}.hb7 .d{background:var(--g);color:var(--bg);border-color:var(--g)}.hb7 .x{opacity:.35}
+.fr{position:relative;width:220px;height:220px;margin:18px auto}.fr svg{width:100%;transform:rotate(-90deg)}.fr b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.em{text-align:center}.em .guy{display:block;margin:0 auto 6px}
+.fab{position:fixed;display:none;inset-inline-start:18px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9;width:58px;height:58px;border-radius:50%;padding:0;font-size:30px;line-height:1;background:var(--g);color:var(--bg);border:0;box-shadow:0 12px 24px -8px #1f4a36aa;align-items:center;justify-content:center}
+#md{position:fixed;inset:0;z-index:50;background:#0006;display:none;align-items:flex-end;justify-content:center}#md.o{display:flex}
+.sh{width:100%;max-width:520px;background:var(--card);border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:rise .3s cubic-bezier(.22,1,.36,1);max-height:90vh;overflow:auto}
+.sh input,.sh textarea,.sh select{width:100%;margin:6px 0;background:var(--bg);color:var(--ink);border:1px solid transparent;border-radius:14px;padding:12px;font:inherit}
+.sh input[type=checkbox]{width:22px;margin:0}
+input[type=date],input[type=time]{min-width:0}
+.lk{display:inline-block;background:var(--g);color:var(--bg);padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:800}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips2 button{font-size:13px;padding:7px 12px}
 </style></head><body><main id="app"></main><nav id="nav"></nav>
 <script>
 const _fb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
@@ -269,4 +295,102 @@ const DS=n=>['<svg class="dd d1" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 1
 document.body.insertAdjacentHTML("afterbegin",`<div class="deco">${DS()}</div>`);
 addEventListener("pagehide",()=>{clearTimeout(_t);sv0()});document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(_t);sv0()}});T[1][1]="نقشه";T[2][1]="تمرین‌ها";
 if(S.theme)document.documentElement.dataset.theme=S.theme;draw();
+;(()=>{
+const P=()=>S.pl=S.pl||{tasks:[],events:[],habits:[],notes:[],foc:[],cats:["شخصی","درس","کار","هنر","سلامت"]};
+const E=e,pn=s=>String(s).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const td=()=>iso(new Date()),pd=s=>new Date(s+"T12:00:00"),add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const F=(s,o)=>pd(s).toLocaleDateString("fa-IR-u-ca-persian",o);
+const J=s=>{const o={};new Intl.DateTimeFormat("en-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(pd(s)).forEach(p=>o[p.type]=+p.value);return o};
+const wd=s=>(pd(s).getDay()+1)%7,uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const CL=["#1f4a36","#b98b4e","#4a6fa5","#a8566a","#6aa07c","#8a6fb0"],cc=n=>CL[Math.max(0,P().cats.indexOf(n))%6];
+const L=(k,id)=>P()[k].find(x=>x.id==id),dy=s=>({tk:P().tasks.filter(t=>t.d==s),ev:P().events.filter(x=>x.d==s)});
+const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const PL=window.PL={};let pv="today",sel=td();
+const em=(t,s)=>`<div class="card em"><span class="guy dk">${GUY}</span><b>${t}</b><p class="sub">${s}</p></div>`;
+const row=t=>`<div class="chk plr"><input type="checkbox" ${t.done?"checked":""} onchange="PL.tg('${t.id}')"><span style="flex:1" onclick="PL.f('task','${t.id}')"><b style="${t.done?"text-decoration:line-through;opacity:.5":""}">${E(t.t)}</b><br><small class="sub" style="margin:0"><i class="cd" style="background:${cc(t.c)}"></i>${E(t.c)}${t.tm?" · "+pn(t.tm):""}${t.d&&t.d<td()&&!t.done?" · عقب‌افتاده":""}</small></span><button class="ic" onclick="PL.st('${t.id}')">${t.star?"★":"☆"}</button><i class="pr p${t.pr}"></i><button class="ic" onclick="PL.dl('tasks','${t.id}')">×</button></div>`;
+const nl=n=>`<div class="nl"><span>الان ${pn(n)}</span></div>`;
+function today(){const k=dy(sel),all=k.tk,dn=all.filter(t=>t.done).length,h=new Date().getHours(),g=h<5?"شب بخیر":h<12?"صبح بخیر":h<17?"ظهر بخیر":h<20?"عصر بخیر":"شب بخیر",ws=add(sel,-wd(sel));
+const strip=[...Array(7)].map((_,i)=>{const s=add(ws,i),n=dy(s);return `<button class="ds ${s==sel?"a":""} ${s==td()?"t":""}" onclick="PL.sl('${s}')"><small>${F(s,{weekday:"short"})}</small><b>${F(s,{day:"numeric"})}</b><i style="opacity:${n.tk.length+n.ev.length?1:0}"></i></button>`}).join("");
+const pri=all.filter(t=>t.star).slice(0,3),nw=sel==td()?hm():null;
+const tl=[...all.filter(t=>t.tm).map(t=>({s:t.tm,e:"",t:t.t,c:t.c,k:"task",id:t.id})),...k.ev.map(x=>({s:x.s,e:x.e,t:x.t,c:x.c,k:"event",id:x.id}))].sort((a,b)=>a.s<b.s?-1:1);
+let rows="",ins=0;tl.forEach(x=>{if(nw&&!ins&&x.s>nw){rows+=nl(nw);ins=1}rows+=`<div class="tr" onclick="PL.f('${x.k}','${x.id}')"><span>${pn(x.s)}${x.e?"–"+pn(x.e):""}</span><div class="tb" style="border-color:${cc(x.c)}">${E(x.t)}</div></div>`});if(nw&&!ins)rows+=nl(nw);
+const open=all.filter(t=>!t.done),dd=all.filter(t=>t.done);
+return `<div class="hd"><div><h1>${g}</h1><p class="sub">${F(sel,{weekday:"long",day:"numeric",month:"long"})}</p></div><button class="ic2" aria-label="جستجو" onclick="PL.v('tasks')">⌕</button></div>
+<div class="strip"><button class="ic" onclick="PL.sl('${add(sel,-7)}')">›</button>${strip}<button class="ic" onclick="PL.sl('${add(sel,7)}')">‹</button></div>
+<div class="card"><div class="row"><b>پیشرفت روز</b><span>${pn(dn)} از ${pn(all.length)} · ${pn(pct(dn,all.length))}٪</span></div>${bar(pct(dn,all.length))}</div>
+<div class="card"><h3>اولویت‌های امروز</h3>${pri.length?pri.map(row).join(""):'<p class="sub">با ☆ کنار هر کار، حداکثر ۳ تا اولویت انتخاب کن.</p>'}</div>
+<div class="card"><h3>ساعت‌بندی</h3>${rows||'<p class="sub">هنوز چیزی با ساعت نداری. موقع افزودن کار یا برنامه، ساعتش رو بذار.</p>'}</div>
+<div class="card"><div class="row"><h3>کارهای امروز</h3><button onclick="PL.f('task')">+ کار</button></div>${open.map(row).join("")||'<p class="sub">کاری نداری، یا همه رو تموم کردی!</p>'}${dd.length?`<details><summary>انجام‌شده (${pn(dd.length)})</summary>${dd.map(row).join("")}</details>`:""}</div>
+<div class="g2"><button onclick="PL.v('notes')">یادداشت‌ها</button><button onclick="PL.v('focus')">تایمر تمرکز</button><button class="p" style="grid-column:1/-1" onclick="PL.v('ai')">دستیار هوش مصنوعی</button></div>`}
+function cal(){const j=J(sel),first=add(sel,-(j.day-1));let len=0;while(J(add(first,len)).month==j.month)len++;let cells="";for(let i=0;i<wd(first);i++)cells+="<span></span>";
+for(let d=0;d<len;d++){const s=add(first,d),k=dy(s),cols=[...k.tk.map(t=>cc(t.c)),...k.ev.map(x=>cc(x.c))].slice(0,3);cells+=`<button class="cell ${s==sel?"a":""} ${s==td()?"t":""}" onclick="PL.sl('${s}')"><b>${pn(d+1)}</b><em>${cols.map(c=>`<i style="background:${c}"></i>`).join("")}</em></button>`}
+const k=dy(sel);
+return `<div class="card"><div class="row"><button class="ic" onclick="PL.sl('${add(first,-1)}')">›</button><b>${F(sel,{month:"long",year:"numeric"})}</b><button class="ic" onclick="PL.sl('${add(first,len)}')">‹</button></div><div class="cg">${"شیدسچپج".split("").map(x=>`<small>${x}</small>`).join("")}${cells}</div></div>
+<div class="card"><div class="row"><b>${F(sel,{weekday:"long",day:"numeric",month:"long"})}</b><span><button onclick="PL.f('task')">+ کار</button> <button onclick="PL.f('event')">+ برنامه</button></span></div>${k.ev.map(x=>`<div class="tr" onclick="PL.f('event','${x.id}')"><span>${pn(x.s)}${x.e?"–"+pn(x.e):""}</span><div class="tb" style="border-color:${cc(x.c)}">${E(x.t)}</div></div>`).join("")}${k.tk.map(row).join("")||(k.ev.length?"":'<p class="sub">این روز آزاده.</p>')}</div>`}
+const lst=()=>{const p=P(),t0=td(),qq=(PL.q||"").trim(),f=PL.cf||"",a=p.tasks.filter(t=>(!qq||t.t.includes(qq))&&(!f||t.c==f)),g=(n,l)=>l.length?`<h2>${n} (${pn(l.length)})</h2><div class="card">${l.map(row).join("")}</div>`:"",sr=(x,y)=>(x.d+x.tm)<(y.d+y.tm)?-1:1,d=a.filter(t=>t.done);
+return (g("عقب‌افتاده",a.filter(t=>!t.done&&t.d&&t.d<t0).sort(sr))+g("پیش رو",a.filter(t=>!t.done&&t.d&&t.d>=t0).sort(sr))+g("بدون تاریخ",a.filter(t=>!t.done&&!t.d))+(d.length?`<details class="card"><summary>انجام‌شده (${pn(d.length)})</summary>${d.map(row).join("")}</details>`:""))||em("کاری پیدا نشد","با دکمه + یه کار اضافه کن")};
+function tasks(){const c=P().cats;return `<div class="hd"><h1>کارها</h1></div><input type="text" placeholder="جستجو..." value="${E(PL.q)}" oninput="PL.q=this.value;$('tl').innerHTML=lst()"><select style="margin:8px 0" onchange="PL.cf=this.value;$('tl').innerHTML=lst()"><option value="">همه دسته‌ها</option>${c.map(x=>`<option ${PL.cf==x?"selected":""}>${E(x)}</option>`).join("")}</select><div id="tl">${lst()}</div>
+<div class="card"><h3>دسته‌ها</h3>${c.map((x,i)=>`<span class="tag" style="margin-inline-end:10px"><i class="cd" style="background:${cc(x)}"></i>${E(x)} <a onclick="PL.rc(${i})">×</a></span>`).join("")}<input type="text" id="nc" placeholder="دسته جدید" style="margin:8px 0"><button onclick="PL.ac()">افزودن دسته</button></div>`}
+function habits(){const t0=td(),ws=add(t0,-wd(t0));
+const cards=P().habits.map(b=>{let sc=0,dn=0;const dots=[...Array(7)].map((_,i)=>{const s=add(ws,i),ok=b.days.includes(pd(s).getDay());if(ok)sc++;if(ok&&b.log[s])dn++;return `<button class="${b.log[s]?"d":""} ${ok?"":"x"}" onclick="PL.hb('${b.id}','${s}')">${F(s,{weekday:"narrow"})}</button>`}).join("");
+let n=0,s=t0;if(!b.log[s])s=add(s,-1);for(let i=0;i<400;i++){if(!b.days.includes(pd(s).getDay())){s=add(s,-1);continue}if(b.log[s]){n++;s=add(s,-1)}else break}
+return `<div class="card"><div class="row"><b>${E(b.t)}</b><span class="sub" style="margin:0">${n?pn(n)+" روز پشت هم · ":""}${pn(dn)} از ${pn(sc)} این هفته</span></div><div class="hb7">${dots}</div>${bar(pct(dn,sc))}<button class="ic" onclick="PL.f('habit','${b.id}')">ویرایش</button><button class="ic" onclick="PL.dl('habits','${b.id}')">حذف</button></div>`}).join("");
+return `<div class="hd"><h1>عادت‌ها</h1></div><p class="sub">عادت‌های برنامه‌ریز، جدا از عادت‌های چالش ۳۰ روزه</p>`+(cards||em("هنوز عادتی نساختی","با دکمه + یه عادت کوچیک بساز"))}
+const nls=()=>{const qq=(PL.nq||"").trim(),a=P().notes.filter(n=>!qq||(n.t+n.x).includes(qq)).sort((a,b)=>b.pin-a.pin);return a.length?`<div class="ng">${a.map(n=>`<div class="nt" onclick="PL.f('note','${n.id}')">${n.pin?'<small class="tag">سنجاق‌شده</small><br>':""}<b>${E(n.t)}</b><p>${E(n.x.slice(0,90))}</p><div class="row"><button class="ic" onclick="event.stopPropagation();PL.pin('${n.id}')">${n.pin?"★":"☆"}</button><button class="ic" onclick="event.stopPropagation();PL.n2t('${n.id}')">☑</button><button class="ic" onclick="event.stopPropagation();PL.dl('notes','${n.id}')">×</button></div></div>`).join("")}</div>`:em("هنوز یادداشتی نداری","یه فکر سریع بنویس تا یادت نره")};
+function notes(){return `<button onclick="PL.v('today')">برگشت</button><div class="hd"><h1>یادداشت‌ها</h1></div><input type="text" placeholder="جستجو..." value="${E(PL.nq)}" style="margin:8px 0 12px" oninput="PL.nq=this.value;$('nl').innerHTML=nls()"><div id="nl">${nls()}</div><p class="sub" style="margin-top:10px">☑ یعنی تبدیل یادداشت به کار</p>`}
+const fo={run:0,left:null,mode:"f",end:0,iv:0},fs=()=>P().fs=P().fs||{f:25,b:5},mm=s=>pn(String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")),dur=()=>(fo.mode=="f"?fs().f:fs().b)*60;
+function upd(){const a=$("ft"),r=$("fr");if(a)a.textContent=mm(fo.left);if(r)r.style.strokeDashoffset=276.5*(1-fo.left/dur())}
+function tick(){fo.left=Math.max(0,Math.round((fo.end-Date.now())/1000));upd();if(fo.left>0)return;clearInterval(fo.iv);fo.run=0;if(fo.mode=="f"){P().foc.push({d:td(),m:fs().f,t:PL.ft||""});fo.mode="b"}else fo.mode="f";fo.left=dur();sv();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(x){}draw()}
+function focus(){const s=fs();if(fo.left==null)fo.left=dur();const tk=dy(td()).tk.filter(t=>!t.done),ses=P().foc.filter(x=>x.d==td());
+return `<button onclick="PL.v('today')">برگشت</button><div class="hd"><h1>تمرکز</h1></div><p class="sub">${fo.mode=="f"?"وقت تمرکزه":"یه استراحت کوتاه"}</p><div class="fr"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--ln)" stroke-width="7"/><circle id="fr" cx="50" cy="50" r="44" fill="none" stroke="var(--g)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" style="stroke-dashoffset:${276.5*(1-fo.left/dur())};transition:stroke-dashoffset .4s linear"/></svg><b id="ft">${mm(fo.left)}</b></div>
+<div class="row" style="justify-content:center;gap:12px"><button class="p" onclick="PL.go()">${fo.run?"مکث":"شروع"}</button><button onclick="PL.rs()">از اول</button></div>
+<div class="card"><h3>روی چی تمرکز کنم؟</h3><select style="width:100%" onchange="PL.ft=this.value"><option value="">یه کار انتخاب کن (اختیاری)</option>${tk.map(t=>`<option ${PL.ft==t.t?"selected":""}>${E(t.t)}</option>`).join("")}</select><div class="g2"><label class="sub">تمرکز (دقیقه)<input type="text" inputmode="numeric" value="${s.f}" onchange="PL.fm('f',this.value)"></label><label class="sub">استراحت (دقیقه)<input type="text" inputmode="numeric" value="${s.b}" onchange="PL.fm('b',this.value)"></label></div></div>
+<div class="card"><b>امروز: ${pn(ses.length)} جلسه · ${pn(ses.reduce((a,x)=>a+x.m,0))} دقیقه</b></div>`}
+let aiq="",aiOut="",aiPrev=null;
+const AQ=["برای فردا برنامه بچین","کارهای امروز رو سبک‌تر کن","یه برنامه مطالعه هفتگی بده","یه کار بزرگ رو به ۳ مرحله تقسیم کن"];
+const aiP=()=>{const p=P(),t=td(),f=s=>dy(s).tk.map(x=>`- ${x.t}${x.tm?" ("+x.tm+")":""}${x.done?" [انجام شد]":""}`).join("\n")||"- (خالی)";
+return `تو دستیار برنامه‌ریزی من هستی. به فارسی و خودمانی جواب بده.\nتاریخ امروز: ${t}\nدسته‌ها: ${p.cats.join("، ")}\nکارهای امروز:\n${f(t)}\nکارهای فردا:\n${f(add(t,1))}\nعادت‌ها: ${p.habits.map(h=>h.t).join("، ")||"ندارم"}\n\nدرخواست من: ${aiq||"برای فردا برنامه بچین"}\n\nاول یه توضیح کوتاه بده. بعد کارهای پیشنهادی رو آخر جوابت فقط در یک بلوک json بده، با این قالب:\n[{"title":"","date":"YYYY-MM-DD","time":"HH:MM یا خالی","priority":1,"category":""}]\npriority یه عدد بین 0 تا 2 باشه.`};
+const aiH=()=>{const u="https://chatgpt.com/?q="+encodeURIComponent(aiP());return u.length>7000?"https://chatgpt.com/":u};
+function ai(){return `<button onclick="PL.v('today')">برگشت</button><div class="hd"><h1>دستیار هوشمند</h1></div><p class="sub">با ChatGPT خودت کار می‌کنه. اپ درخواست رو آماده می‌کنه و جواب رو فقط بعد از تأیید تو اضافه می‌کنه.</p>
+<div class="card"><h3>۱) چی می‌خوای؟</h3><div class="chips2">${AQ.map(q=>`<button onclick="PL.aq('${q}')">${q}</button>`).join("")}</div><textarea id="aiq" placeholder="مثلاً: برای امتحان هفته آینده برنامه مطالعه بده" oninput="PL.ai(this.value)">${E(aiq)}</textarea></div>
+<div class="card"><h3>۲) بفرست به ChatGPT</h3><p class="sub">با حساب خودت باز می‌شه، درخواستت همراه کارهای امروز و فردات آماده‌ست.</p><a id="ail" class="lk" target="_blank" rel="noopener" href="${aiH()}">باز کردن در ChatGPT</a> <button onclick="PL.cp()">کپی درخواست</button></div>
+<div class="card"><h3>۳) جواب رو بچسبون</h3><textarea id="aio" style="min-height:120px" placeholder="کل جواب ChatGPT رو اینجا بچسبون">${E(aiOut)}</textarea><button class="p" style="margin-top:8px" onclick="PL.ap()">بخون و پیشنهادها رو نشون بده</button></div>
+${aiPrev?(aiPrev.length?`<div class="card"><h3>پیشنهادها (تأیید با خودته)</h3>${aiPrev.map((x,i)=>`<label class="chk"><input type="checkbox" id="ap${i}" checked><span>${E(x.t)}<br><small class="sub" style="margin:0">${x.d?F(x.d,{day:"numeric",month:"long"}):"بدون تاریخ"}${x.tm?" · "+pn(x.tm):""}</small></span></label>`).join("")}<button class="p" style="margin-top:10px" onclick="PL.aa()">اضافه‌شون کن</button></div>`:em("پیشنهادی پیدا نشد","مطمئن شو بلوک json رو هم چسبوندی")):""}`}
+Object.assign(PL,{aq:q=>{aiq=q;draw()},ai:v=>{aiq=v;const a=$("ail");if(a)a.href=aiH()},
+cp:()=>{const t=aiP(),fb=()=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");alert("کپی شد. تو ChatGPT بچسبون.")}catch(e){alert("کپی نشد؛ از لینک بالا استفاده کن.")}x.remove()};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("کپی شد. تو ChatGPT بچسبون.")).catch(fb):fb()},
+ap:()=>{const t=$("aio").value,m=t.match(/\[[\s\S]*\]/);aiOut=t;try{const c=P().cats;aiPrev=JSON.parse(m[0]).filter(x=>x&&x.title).map(x=>({t:String(x.title).slice(0,120),d:/^\d{4}-\d\d-\d\d$/.test(x.date)&&!isNaN(pd(x.date))?x.date:"",tm:/^\d\d:\d\d$/.test(x.time)?x.time:"",pr:[0,1,2].includes(+x.priority)?+x.priority:1,c:c.includes(x.category)?x.category:c[0]}))}catch(e){aiPrev=[]}draw()},
+aa:()=>{aiPrev.forEach((x,i)=>{if($("ap"+i)&&$("ap"+i).checked)P().tasks.push({id:uid(),t:x.t,d:x.d,tm:x.tm,pr:x.pr,c:x.c,done:0,star:0})});aiPrev=null;aiOut="";sv();PL.v("tasks")}});
+const sg=()=>`<div class="seg">${[["today","امروز"],["cal","تقویم"],["tasks","کارها"],["habits","عادت‌ها"]].map(x=>`<button class="${pv==x[0]?"a":""}" onclick="PL.v('${x[0]}')">${x[1]}</button>`).join("")}</div>`;
+const planV=()=>sg()+({today,cal,tasks,habits,notes,focus,ai}[pv])();
+const md=document.createElement("div");md.id="md";md.onclick=ev=>{if(ev.target==md)PL.cl()};document.body.appendChild(md);
+const op=h=>{md.innerHTML=`<div class="sh">${h}</div>`;md.className="o"};
+Object.assign(PL,{cl:()=>{md.className=""},v:x=>{pv=x;draw();anim();scrollTo(0,0)},sl:s=>{sel=s;draw()},
+tg:id=>{const t=L("tasks",id);t.done=t.done?0:1;sv();draw()},
+st:id=>{const t=L("tasks",id);if(!t.star&&P().tasks.filter(x=>x.star&&x.d==t.d&&!x.done).length>=3){alert("اولویت‌ها حداکثر ۳ تاست.");return}t.star=t.star?0:1;sv();draw()},
+dl:(k,id)=>{if(!confirm("حذف بشه؟"))return;P()[k]=P()[k].filter(x=>x.id!=id);sv();draw()},
+hb:(id,s)=>{const h=L("habits",id);if(h.log[s])delete h.log[s];else h.log[s]=1;sv();draw()},
+pin:id=>{const n=L("notes",id);n.pin=n.pin?0:1;sv();draw()},
+n2t:id=>{const n=L("notes",id);P().tasks.push({id:uid(),t:n.t,d:"",tm:"",pr:1,c:P().cats[0],done:0,star:0});sv();PL.v("tasks")},
+ac:()=>{const v=$("nc").value.trim();if(!v)return;P().cats.push(v);sv();draw()},rc:i=>{if(P().cats.length<2)return;P().cats.splice(i,1);sv();draw()},
+go:()=>{if(fo.run){fo.run=0;clearInterval(fo.iv)}else{fo.end=Date.now()+fo.left*1000;fo.run=1;fo.iv=setInterval(tick,400)}draw()},
+rs:()=>{clearInterval(fo.iv);fo.run=0;fo.left=dur();draw()},fm:(k,v)=>{fs()[k]=Math.min(90,Math.max(1,+v||25));sv();if(!fo.run)fo.left=dur();draw()},
+qa:()=>op(`<h3>چی اضافه کنیم؟</h3><div class="g2"><button onclick="PL.f('task')">کار</button><button onclick="PL.f('event')">برنامه با ساعت</button><button onclick="PL.f('habit')">عادت</button><button onclick="PL.f('note')">یادداشت</button><button class="p" style="grid-column:1/-1" onclick="PL.cl();PL.v('ai')">دستیار هوش مصنوعی</button></div>`),
+f:(ty,id)=>{const k={task:"tasks",event:"events",habit:"habits",note:"notes"}[ty],x=id?L(k,id):{},ct=`<select id="fc">${P().cats.map(c=>`<option ${x.c==c?"selected":""}>${E(c)}</option>`).join("")}</select>`;let b;
+if(ty=="task")b=`<input type="text" id="f1" placeholder="چی کار باید بکنی؟" value="${E(x.t)}"><div class="g2"><input type="date" id="f2" value="${x.d===undefined?sel:x.d}"><input type="time" id="f3" value="${x.tm||""}"></div><div class="g2"><select id="f4">${["کم","متوسط","زیاد"].map((n,i)=>`<option value="${i}" ${(x.pr===undefined?1:x.pr)==i?"selected":""}>اولویت ${n}</option>`).join("")}</select>${ct}</div>`;
+if(ty=="event")b=`<input type="text" id="f1" placeholder="اسم برنامه" value="${E(x.t)}"><input type="date" id="f2" value="${x.d||sel}"><div class="g2"><label class="sub">شروع<input type="time" id="f3" value="${x.s||"09:00"}"></label><label class="sub">پایان<input type="time" id="f4" value="${x.e||""}"></label></div>${ct}`;
+if(ty=="habit")b=`<input type="text" id="f1" placeholder="اسم عادت" value="${E(x.t)}"><p class="sub" style="margin:8px 0 0">کدوم روزها؟</p><div class="hb7">${[6,0,1,2,3,4,5].map(i=>`<label class="chk" style="flex-direction:column;border:0;padding:4px"><input type="checkbox" id="hd${i}" ${!x.days||x.days.includes(i)?"checked":""}>${["ی","د","س","چ","پ","ج","ش"][i]}</label>`).join("")}</div>`;
+if(ty=="note")b=`<input type="text" id="f1" placeholder="عنوان" value="${E(x.t)}"><textarea id="f2" style="min-height:140px;margin:8px 0" placeholder="هر چی تو ذهنته...">${E(x.x)}</textarea><label class="chk" style="border:0"><input type="checkbox" id="fp" ${x.pin?"checked":""}>سنجاق کن</label>`;
+op(`<h3>${id?"ویرایش":"افزودن"} ${{task:"کار",event:"برنامه",habit:"عادت",note:"یادداشت"}[ty]}</h3>${b}<div class="row" style="margin-top:12px"><button onclick="PL.cl()">بیخیال</button><button class="p" onclick="PL.sv('${ty}','${id||""}')">ذخیره</button></div>`);setTimeout(()=>{const a=$("f1");if(a&&!id)a.focus()},60)},
+sv:(ty,id)=>{const g=i=>$(i)?$(i).value:"",t=g("f1").trim();if(!t&&ty!="note"){$("f1").focus();return}const k={task:"tasks",event:"events",habit:"habits",note:"notes"}[ty];let o=id?L(k,id):null;const nw=!o;if(nw)o={id:uid()};o.t=t||"بدون عنوان";
+if(ty=="task"){Object.assign(o,{d:g("f2"),tm:g("f3"),pr:+g("f4"),c:g("fc")});if(nw){o.done=0;o.star=0}}
+if(ty=="event")Object.assign(o,{d:g("f2")||sel,s:g("f3")||"09:00",e:g("f4"),c:g("fc")});
+if(ty=="habit"){o.days=[0,1,2,3,4,5,6].filter(i=>$("hd"+i).checked);if(!o.days.length)o.days=[0,1,2,3,4,5,6];if(nw)o.log={}}
+if(ty=="note")Object.assign(o,{x:g("f2"),pin:$("fp").checked?1:0});
+if(nw)P()[k].push(o);sv();PL.cl();draw()}});
+const fab=document.createElement("button");fab.className="fab";fab.textContent="+";fab.setAttribute("aria-label","افزودن");fab.onclick=PL.qa;document.body.appendChild(fab);
+const d0=draw;draw=function(){d0();fab.style.display=tab=="plan"&&pv!="focus"?"flex":"none"};
+ICO.plan=IC('<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>');
+T.splice(2,0,["plan","برنامه‌ریز",planV]);draw();
+})();
 </script></body></html>
