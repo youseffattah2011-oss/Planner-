@@ -458,17 +458,19 @@ X.so=only=>{op(`<h3>${only?"پیدا کردن وسیله":"جستجو در هم�
 /* خانه */
 const HW=[["tk","کارهای امروز"],["gl","اهداف فعال"],["hb","عادت‌ها"],["ev","برنامه بعدی"],["jr","آخرین ژورنال"],["ch","چالش ۳۰ روزه"],["inv","آخرین وسایل"],["ar","آخرین آرشیو"]];
 X.hw=(k,v)=>{XD().hw[k]=v?0:1;sv();draw()};
-const homeV=()=>{const p=P(),x=XD(),t=td(),h=new Date().getHours(),g=h<5?"شب بخیر":h<12?"صبح بخیر":h<17?"ظهر بخیر":h<20?"عصر بخیر":"شب بخیر",tk=p.tasks.filter(o=>o.d==t),hb=p.habits.filter(o=>o.days.includes(pd(t).getDay())),ne=p.events.reduce((a,o)=>o.d==t&&o.s>=hm()&&(!a||o.s<a.s)?o:a,null),lj=x.jr.reduce((a,o)=>!a||o.ts>a.ts?o:a,null),w=x.hw,C=(k,b)=>w[k]?"":`<div class="card">${b}</div>`;
+const homeV=()=>{const p=P(),x=XD(),t=td(),h=new Date().getHours(),g=h<5?"شب بخیر":h<12?"صبح بخیر":h<17?"ظهر بخیر":h<20?"عصر بخیر":"شب بخیر",tk=p.tasks.filter(o=>o.d==t),hb=p.habits.filter(o=>o.days.includes(pd(t).getDay())),ne=p.events.reduce((a,o)=>o.d==t&&o.s>=hm()&&(!a||o.s<a.s)?o:a,null),lj=x.jr.reduce((a,o)=>!a||o.ts>a.ts?o:a,null),w=x.hw,C=(k,b,cls="")=>w[k]?"":`<div class="card home-card ${cls}">${b}</div>`;
 return `<div class="hd"><div class="home-greeting"><h1>${g}</h1><p class="sub">${F(t,{weekday:"long",day:"numeric",month:"long"})}</p></div><button class="home-profile" type="button" onclick="go('pf')"><span class="home-avatar">${x.pf.av?`<img src="${x.pf.av}" alt="" decoding="async">`:`${ICO.me}`}</span><span class="home-profile-name">${E(x.pf.dn||x.pf.fn||"پروفایل")}</span><span class="home-profile-arrow">‹</span></button></div>
 <div class="g2"><button onclick="PL.f('task')">+ کار</button><button onclick="PL.f('note')">+ یادداشت</button><button onclick="X.ed('jr')">+ ژورنال</button><button onclick="X.ed('inv')">+ وسیله</button><button onclick="PL.f('habit')">+ عادت</button><button onclick="go('plan');PL.v('focus')">تایمر تمرکز</button></div>`
-+C("tk",`<b>کارهای امروز</b><p>${pn(tk.filter(o=>o.done).length)} انجام‌شده از ${pn(tk.length)}</p>${bar(pct(tk.filter(o=>o.done).length,tk.length))}`)
-+C("hb",`<b>عادت‌های امروز</b><p>${pn(hb.filter(o=>o.log[t]).length)} از ${pn(hb.length)}</p>`)
-+C("ev",`<b>برنامه بعدی</b><p>${ne?pn(ne.s)+" · "+E(ne.t):"برنامه‌ای برای ادامه امروز نداری"}</p>`)
-+C("jr",`<b>آخرین ژورنال</b><p>${lj?(lj.m||"")+" "+E((lj.t||lj.x||"").slice(0,70)):"هنوز ننوشتی"}</p>`)
-+C("gl",`<b>اهداف فعال</b><p>${XD().gl.filter(o=>o.st!="انجام‌شده").slice(0,3).map(o=>E(o.t)+" · "+pn(gp(o))+"٪").join("<br>")||"—"}</p>`)+C("ch",`<b>چالش ۳۰ روزه</b><p>${pn(doneN())} از ۳۰ مأموریت</p>${bar(pct(doneN(),30))}<button onclick="go('gr')">ادامه</button>`)
-+C("inv",`<b>آخرین وسایل</b><p>${x.inv.slice(-3).reverse().map(o=>E(o.n)).join("، ")||"—"}</p>`)
-+C("ar",`<b>آخرین آرشیو</b><p>${x.arc.slice(-1).map(o=>E(o.t)).join("")||"—"}</p>`)
-+`<details class="card"><summary>سفارشی‌سازی کارت‌ها</summary>${HW.map(z=>`<label class="chk"><input type="checkbox" ${XD().hw[z[0]]?"":"checked"} onchange="X.hw('${z[0]}',!this.checked)">${z[1]}</label>`).join("")}</details>`};
++`<section class="home-grid">`
++C("tk",`<div class="row"><b>کارهای پیش رو</b><button class="mini-link" onclick="go('plan');PL.v('tasks')">همه کارها</button></div><div class="home-task-list">${p.tasks.filter(o=>!o.done&&(!o.d||o.d<=t)).sort((a,b)=>(a.d||"").localeCompare(b.d||"")).slice(0,5).map(o=>`<label class="home-task"><input type="checkbox" onchange="PL.tg('${o.id}')"><span>${E(o.t)}${o.d&&o.d<t?`<small> · عقب‌افتاده</small>`:""}</span></label>`).join("")||`<p class="sub">همه کارها انجام شده؛ فعلاً کاری باقی نمونده.</p>`}</div><div class="home-task-foot"><span>${pn(p.tasks.filter(o=>o.done&&o.d==t).length)} انجام‌شده امروز</span><button onclick="PL.f('task')">+ افزودن کار</button></div>`,`wide task-card`)
++C("hb",`<b>عادت‌های امروز</b><p>${pn(hb.filter(o=>o.log[t]).length)} از ${pn(hb.length)} انجام‌شده</p>`,`square`)
++C("ev",`<b>برنامه بعدی</b><p>${ne?pn(ne.s)+" · "+E(ne.t):"برنامه‌ای برای ادامه امروز نداری"}</p>`,`wide`)
++C("jr",`<b>آخرین ژورنال</b><p>${lj?(lj.m||"")+" "+E((lj.t||lj.x||"").slice(0,70)):"هنوز ننوشتی"}</p>`,`square`)
++C("gl",`<b>اهداف فعال</b><p>${XD().gl.filter(o=>o.st!="انجام‌شده").slice(0,3).map(o=>E(o.t)+" · "+pn(gp(o))+"٪").join("<br>")||"—"}</p>`,`square`)
++C("ch",`<b>چالش ۳۰ روزه</b><p>${pn(doneN())} از ۳۰ مأموریت</p>${bar(pct(doneN(),30))}<button onclick="go('gr')">ادامه</button>`,`wide`)
++C("inv",`<b>آخرین وسایل</b><p>${x.inv.slice(-3).reverse().map(o=>E(o.n)).join("، ")||"—"}</p>`,`square`)
++C("ar",`<b>آخرین آرشیو</b><p>${x.arc.slice(-1).map(o=>E(o.t)).join("")||"—"}</p>`,`square`)
++`</section>`+`<details class="card"><summary>سفارشی‌سازی کارت‌ها</summary>${HW.map(z=>`<label class="chk"><input type="checkbox" ${XD().hw[z[0]]?"":"checked"} onchange="X.hw('${z[0]}',!this.checked)">${z[1]}</label>`).join("")}</details>`};
 /* رشد فردی */
 const grV=()=>{const B=[["goals","اهداف"],["today","چالش امروز"],["days","نقشه"],["growth","تمرین‌ها"],["me","گزارش"]];return `<div class="seg">${B.map(b=>`<button class="${gv==b[0]?"a":""}" onclick="X.gv('${b[0]}')">${b[1]}</button>`).join("")}</div>`+((gv=="today"&&sub.t!="home")||gv=="growth"?dayBar():"")+({goals:goalsV,today:todayV,days,growth,me:progress}[gv])()};
 X.gv=v=>{gv=v;draw();anim()};
@@ -496,7 +498,10 @@ ICO.inv=IC('<path d="M4 8l8-4 8 4v10l-8 4-8-4zM4 8l8 4 8-4M12 12v10"/>');ICO.arc
 T.push(["hm","",homeV],["gr","",grV],["jr","",jrV],["inv","",invV],["arc","",arcV],["pf","",pfV]);
 const NV=[["hm","خانه",ICO.home],["gr","رشد فردی",ICO.growth],["plan","برنامه‌ریزی",ICO.plan],["jr","ژورنال",ICO.journal],["inv","وسایل",ICO.inv],["arc","آرشیو",ICO.arc],["pf","من",ICO.me]];
 const g0=go;go=window.go=function(t){const m={home:"today",habits:"today",journal:"today",days:"days",growth:"growth",me:"me"};if(m[t]){if(t=="habits"||t=="journal")sub.t=t;if(t=="home")sub.t="home";gv=m[t];t="gr"}tab=t;draw();anim();scrollTo(0,0)};
-const d1=draw;draw=window.draw=function(){d1();$("nav").innerHTML=NV.map(x=>`<button class="${x[0]==tab?"a":""}" onclick="go('${x[0]}')">${x[2]}<span>${x[1]}</span></button>`).join("")};
+const MAIN_NV=NV.filter(x=>["hm","gr","plan","jr"].includes(x[0]));
+const EXTRA_NV=NV.filter(x=>!["hm","gr","plan","jr"].includes(x[0]));
+X.more=()=>op(`<div class="more-head"><h3>بخش‌های بیشتر</h3><p class="sub">برای ورود، یکی از بخش‌ها رو انتخاب کن.</p></div><div class="more-grid">${EXTRA_NV.map(x=>`<button onclick="PL.cl();go('${x[0]}')">${x[2]}<span>${x[1]}</span></button>`).join("")}</div>`);
+const d1=draw;draw=window.draw=function(){d1();$("nav").innerHTML=MAIN_NV.map(x=>`<button class="${x[0]==tab?"a":""}" onclick="go('${x[0]}')">${x[2]}<span>${x[1]}</span></button>`).join("")+`<button class="nav-more" onclick="X.more()"><b>＋</b><span>بیشتر</span></button>`};
 const st=document.createElement("style");st.textContent="nav{overflow-x:auto;max-width:600px;scrollbar-width:none}nav button{min-width:60px;flex:none}.gb{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:12px;z-index:9;width:42px;height:42px;padding:0;font-size:18px}.gb+.gb{inset-inline-start:60px}.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips2 button{font-size:12px;padding:5px 10px}";document.head.appendChild(st);
 document.body.insertAdjacentHTML("beforeend",`<button class="gb" aria-label="جستجوی سراسری" onclick="X.so()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="gb" aria-label="پیدا کردن وسیله" onclick="X.so('inv')"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v10l-8 4-8-4zM4 8l8 4 8-4M12 12v10"/></svg></button>`);
 if(XD().pf.ac)document.documentElement.style.setProperty("--g",XD().pf.ac);
@@ -511,15 +516,7 @@ nav,.gb,.qb,.seg,.daybar,#md .sh{background:linear-gradient(135deg,var(--gl1),va
 X.qa=()=>op(`<h3>افزودن سریع</h3><div class="g2">${[["✅ کار","PL.f('task')"],["📝 یادداشت","PL.f('note')"],["🖼 خاطره","X.ed('arc')"],["📖 ژورنال","X.ed('jr')"],["📦 وسیله","X.ed('inv')"],["🎯 هدف","X.ed('gl')"],["📅 رویداد","PL.f('event')"],["🌱 عادت","PL.f('habit')"]].map(z=>`<button onclick="${z[1]}">${z[0]}</button>`).join("")}</div>`);
 document.body.insertAdjacentHTML("beforeend",`<button class="qb" aria-label="افزودن سریع" onclick="X.qa()">+</button>`);
 const IL={hm:"leaf",gr:"leaf",plan:"cal",jr:"book",inv:"box",arc:"album",pf:"leaf"},d3=draw;draw=window.draw=function(){d3();const h=document.querySelector("#app .hd");if(h&&IL[tab]&&!h.querySelector(".guy,.ill"))h.insertAdjacentHTML("beforeend",`<span class="ill"><svg viewBox="0 0 120 90" style="width:64px">${SV[IL[tab]]}</svg></span>`)};
-const st3=document.createElement("style");st3.textContent=`nav button{position:relative;z-index:1}nav button.a{background:none}
-.pill{position:absolute;top:5px;bottom:5px;z-index:0;border-radius:24px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 55%,color-mix(in srgb,var(--g) 30%,transparent));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px -6px var(--g),0 8px 18px -8px color-mix(in srgb,var(--g) 70%,transparent);-webkit-backdrop-filter:blur(6px) saturate(1.8);backdrop-filter:blur(6px) saturate(1.8);transition:left .6s cubic-bezier(.34,1.45,.5,1),width .6s cubic-bezier(.34,1.45,.5,1)}
-.pill.go{animation:liq .6s cubic-bezier(.34,1.3,.5,1)}
-@keyframes liq{30%{transform:scale(1.22,.86);filter:blur(.8px) saturate(1.5)}65%{transform:scale(.96,1.08)}}
-nav button.a svg{animation:bump .45s cubic-bezier(.34,1.56,.64,1)}
-#app.enter{animation:pg .55s cubic-bezier(.22,1,.36,1)}
-@keyframes pg{from{opacity:0;transform:translateX(var(--dx,0)) scale(.985);filter:blur(7px)}}`;document.head.appendChild(st3);
-const NO=NV.map(x=>x[0]);let pt=tab,np=null;
-const d4=draw;draw=window.draw=function(){const a=$("app"),i=NO.indexOf(tab),j=NO.indexOf(pt);a.style.setProperty("--dx",(i==j||i<0||j<0?0:(i>j?-1:1)*30)+"px");d4();pt=tab;const n=$("nav"),b=n.querySelector("button.a");if(!b)return;const p=document.createElement("i");p.className="pill";const o=np||{l:b.offsetLeft,w:b.offsetWidth};p.style.left=o.l+"px";p.style.width=o.w+"px";n.prepend(p);np={l:b.offsetLeft,w:b.offsetWidth};if(o.l!=np.l){requestAnimationFrame(()=>requestAnimationFrame(()=>{p.classList.add("go");p.style.left=np.l+"px";p.style.width=np.w+"px"}))}b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})};
+const st3=document.createElement("style");st3.textContent=`nav button{position:relative;z-index:1;transition:background .18s ease,color .18s ease,transform .18s ease}nav button.a{background:color-mix(in srgb,var(--g) 13%,transparent)}nav button.a svg{animation:none}#app.enter{animation:rise .22s ease-out}`;document.head.appendChild(st3);
 S.fv="1.0";try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let ert=0;const er=()=>{if(ert)return;ert=1;const d=document.createElement("div");d.style.cssText="position:fixed;inset-inline:16px;top:calc(60px + env(safe-area-inset-top,0px));z-index:99;padding:12px 16px;border-radius:18px;background:var(--card);border:1px solid var(--ln);box-shadow:0 10px 30px -10px #0006;font-size:14px";d.textContent="یه مشکل کوچیک پیش اومد. اگه ادامه داشت، از «من ← تنظیمات» پشتیبان بگیر و صفحه رو دوباره باز کن.";document.body.appendChild(d);setTimeout(()=>{d.remove();ert=0},6000)};
 addEventListener("error",er);addEventListener("unhandledrejection",er);
@@ -662,6 +659,48 @@ summary{padding:2px 0}
 .home-profile-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;max-width:100px}
 .home-profile-arrow{font-size:19px;line-height:1;color:var(--mut)}
 @media(max-width:360px){.home-profile{gap:5px;padding:5px}.home-avatar{width:36px;height:36px}.home-profile-name{max-width:66px}.home-greeting h1{font-size:21px}}
+</style>
+
+
+<style id="light-glass-and-home-layout">
+/* Glass سبک‌تر: بدون blur سراسری؛ فقط شفافیت و لبه‌های ظریف */
+.card,.nt,.chip2,.daybar,.seg,.sh,.pc,.tb,.jd select,.cg .cell,.d,.ds,.fr,.av,.hb7>button,
+.pil,.tag,.fbtn,.lk,.gb,.qb,nav,button,select,input,textarea,details{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.card,.nt,.chip2,.daybar,.seg,.sh,.pc,.tb,.jd select,.cg .cell,.d,.ds,.fr,.av,.fbtn,details{
+  box-shadow:0 5px 16px -12px color-mix(in srgb,var(--ink) 35%,transparent),inset 0 1px 0 #ffffff55!important;
+}
+nav,.gb,.qb{background:color-mix(in srgb,var(--card) 90%,transparent)!important;box-shadow:0 5px 18px -12px #0005!important}
+#md .sh{background:var(--card)!important}
+button,select{transition:background-color .16s ease,color .16s ease,transform .16s ease!important}
+#app.enter>*{animation-duration:.22s!important}
+/* نوار اصلی چهار پنل + پنجره بخش‌های دیگر */
+nav{display:flex;justify-content:space-around;gap:3px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))!important;max-width:520px!important}
+nav button{flex:1;min-width:0!important;display:flex;align-items:center;justify-content:center;gap:3px;padding:7px 2px!important;font-size:11px!important;border-radius:17px!important}
+nav button svg{width:21px;height:21px}
+nav button.a{background:color-mix(in srgb,var(--g) 13%,transparent)!important}
+nav .nav-more b{font-size:23px;line-height:20px;font-weight:400}
+.more-head{margin-bottom:12px}.more-head h3{margin:0}.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.more-grid button{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px!important}
+.more-grid button span{font-size:12px}
+/* خانه: ترکیب کارت‌های مستطیلی و مربعی */
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.home-grid>.home-card{min-width:0;margin:0;padding:14px;border-radius:21px!important;display:flex;flex-direction:column;justify-content:flex-start}
+.home-grid>.home-card.wide{grid-column:1/-1}
+.home-grid>.home-card.square{aspect-ratio:1/1;overflow:hidden}
+.home-card p{font-size:13px;line-height:1.75;margin:8px 0 0;overflow-wrap:anywhere}
+.home-card b{font-size:14px}
+.home-card .bar{margin-top:8px}
+.home-task-list{margin-top:7px}
+.home-task{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent);font-size:13px;line-height:1.5;cursor:pointer}
+.home-task:last-child{border-bottom:0}
+.home-task input{width:19px;height:19px;flex:none;accent-color:var(--g)}
+.home-task span{min-width:0;overflow-wrap:anywhere}
+.home-task small{color:var(--ac);font-size:11px}
+.home-task-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;color:var(--mut);font-size:11px}
+.home-task-foot button,.mini-link{font-size:11px;padding:5px 9px;border-radius:12px}
+@media(max-width:370px){.home-grid{gap:8px}.home-grid>.home-card{padding:11px}.home-card p{font-size:12px}.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 </body></html>
