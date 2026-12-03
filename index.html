@@ -458,8 +458,8 @@ X.so=only=>{op(`<h3>${only?"پیدا کردن وسیله":"جستجو در هم�
 /* خانه */
 const HW=[["tk","کارهای امروز"],["gl","اهداف فعال"],["hb","عادت‌ها"],["ev","برنامه بعدی"],["jr","آخرین ژورنال"],["ch","چالش ۳۰ روزه"],["inv","آخرین وسایل"],["ar","آخرین آرشیو"]];
 X.hw=(k,v)=>{XD().hw[k]=v?0:1;sv();draw()};
-const homeV=()=>{const p=P(),x=XD(),t=td(),h=new Date().getHours(),g=h<5?"شب بخیر":h<12?"صبح بخیر":h<17?"ظهر بخیر":h<20?"عصر بخیر":"شب بخیر",tk=p.tasks.filter(o=>o.d==t),hb=p.habits.filter(o=>o.days.includes(pd(t).getDay())),ne=p.events.filter(o=>o.d==t&&o.s>=hm()).sort((a,b)=>a.s<b.s?-1:1)[0],lj=[...x.jr].sort((a,b)=>b.ts-a.ts)[0],w=x.hw,C=(k,b)=>w[k]?"":`<div class="card">${b}</div>`;
-return `<div class="hd"><div><h1>${g}${x.pf.dn?" "+E(x.pf.dn):""}</h1><p class="sub">${F(t,{weekday:"long",day:"numeric",month:"long"})}</p></div>${x.pf.av?`<img src="${x.pf.av}" style="width:52px;height:52px;border-radius:50%;object-fit:cover" onclick="go('pf')">`:""}</div>
+const homeV=()=>{const p=P(),x=XD(),t=td(),h=new Date().getHours(),g=h<5?"شب بخیر":h<12?"صبح بخیر":h<17?"ظهر بخیر":h<20?"عصر بخیر":"شب بخیر",tk=p.tasks.filter(o=>o.d==t),hb=p.habits.filter(o=>o.days.includes(pd(t).getDay())),ne=p.events.reduce((a,o)=>o.d==t&&o.s>=hm()&&(!a||o.s<a.s)?o:a,null),lj=x.jr.reduce((a,o)=>!a||o.ts>a.ts?o:a,null),w=x.hw,C=(k,b)=>w[k]?"":`<div class="card">${b}</div>`;
+return `<div class="hd"><div class="home-greeting"><h1>${g}</h1><p class="sub">${F(t,{weekday:"long",day:"numeric",month:"long"})}</p></div><button class="home-profile" type="button" onclick="go('pf')"><span class="home-avatar">${x.pf.av?`<img src="${x.pf.av}" alt="" decoding="async">`:`${ICO.me}`}</span><span class="home-profile-name">${E(x.pf.dn||x.pf.fn||"پروفایل")}</span><span class="home-profile-arrow">‹</span></button></div>
 <div class="g2"><button onclick="PL.f('task')">+ کار</button><button onclick="PL.f('note')">+ یادداشت</button><button onclick="X.ed('jr')">+ ژورنال</button><button onclick="X.ed('inv')">+ وسیله</button><button onclick="PL.f('habit')">+ عادت</button><button onclick="go('plan');PL.v('focus')">تایمر تمرکز</button></div>`
 +C("tk",`<b>کارهای امروز</b><p>${pn(tk.filter(o=>o.done).length)} انجام‌شده از ${pn(tk.length)}</p>${bar(pct(tk.filter(o=>o.done).length,tk.length))}`)
 +C("hb",`<b>عادت‌های امروز</b><p>${pn(hb.filter(o=>o.log[t]).length)} از ${pn(hb.length)}</p>`)
@@ -525,7 +525,7 @@ let ert=0;const er=()=>{if(ert)return;ert=1;const d=document.createElement("div"
 addEventListener("error",er);addEventListener("unhandledrejection",er);
 const JM=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 const j2g=(y,m,d)=>{let s=iso(new Date(y+621,2,18));for(let i=0;i<8&&!(J(s).month==1&&J(s).day==1);i++)s=add(s,1);let t=add(s,(m<=6?(m-1)*31:186+(m-7)*30)+d-1);while(J(t).month!=m){t=add(t,-1);d--}return[t,d]};
-window.JD=(id,v)=>{const j=v?J(v):null,cy=J(td()).year,o=(a,b,s)=>`<option value="${a}" ${s?"selected":""}>${b}</option>`;let ys=o("","سال",!j),ms="",ds="";for(let y=cy-2;y<=cy+8;y++)ys+=o(y,pn(y),j&&j.year==y);for(let i=1;i<=12;i++)ms+=o(i,JM[i-1],j&&j.month==i);for(let i=1;i<=31;i++)ds+=o(i,pn(i),j&&j.day==i);return `<span class="jd"><select id="${id}_d" onchange="JU('${id}')">${ds}</select><select id="${id}_m" onchange="JU('${id}')">${ms}</select><select id="${id}_y" onchange="JU('${id}')">${ys}</select><input type="hidden" id="${id}" value="${v||""}"></span>`};
+window.JD=(id,v)=>{const j=v?J(v):null,cy=J(td()).year,o=(a,b,s)=>`<option value="${a}" ${s?"selected":""}>${b}</option>`;let ys=o("","سال",!j),ms="",ds="";for(let y=1389;y<=cy+8;y++)ys+=o(y,pn(y),j&&j.year==y);for(let i=1;i<=12;i++)ms+=o(i,JM[i-1],j&&j.month==i);for(let i=1;i<=31;i++)ds+=o(i,pn(i),j&&j.day==i);return `<span class="jd"><select id="${id}_d" onchange="JU('${id}')">${ds}</select><select id="${id}_m" onchange="JU('${id}')">${ms}</select><select id="${id}_y" onchange="JU('${id}')">${ys}</select><input type="hidden" id="${id}" value="${v||""}"></span>`};
 window.JU=id=>{const y=+$(id+"_y").value,m=+$(id+"_m").value,d=+$(id+"_d").value;if(!y){$(id).value="";if(id=="pf_bd")X.pf("bd","");return}const r=j2g(y,m,d);$(id).value=r[0];$(id+"_d").value=r[1];if(id=="pf_bd")X.pf("bd",$(id).value)};
 const st4=document.createElement("style");st4.textContent=`.jd{display:flex;gap:6px;margin:6px 0}.jd select{flex:1;min-width:0;padding:8px 4px;font-size:14px;border-radius:14px}
 main{padding-top:calc(64px + env(safe-area-inset-top,0px))!important}.ic2{display:none!important}
@@ -650,6 +650,18 @@ summary{padding:2px 0}
     background:var(--card)!important;
   }
 }
+
+/* بهینه‌سازی چیدمان هویت در سربرگ خانه */
+.hd{gap:12px;min-width:0}
+.home-greeting{min-width:0;flex:1}
+.home-greeting h1{font-size:clamp(22px,6vw,28px);overflow-wrap:anywhere}
+.home-profile{display:flex;align-items:center;gap:8px;flex:none;max-width:48%;min-width:0;padding:6px 9px 6px 7px;border-radius:999px;background:color-mix(in srgb,var(--card) 55%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 1px 0 #ffffff65,0 5px 16px -12px #0008}
+.home-avatar{width:42px;height:42px;display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%;background:color-mix(in srgb,var(--g) 12%,var(--card));border:2px solid color-mix(in srgb,var(--g) 55%,#fff);box-shadow:0 2px 8px -4px var(--g)}
+.home-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.home-avatar svg{width:23px;height:23px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-profile-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;max-width:100px}
+.home-profile-arrow{font-size:19px;line-height:1;color:var(--mut)}
+@media(max-width:360px){.home-profile{gap:5px;padding:5px}.home-avatar{width:36px;height:36px}.home-profile-name{max-width:66px}.home-greeting h1{font-size:21px}}
 </style>
 
 </body></html>
